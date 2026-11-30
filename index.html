@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mathe Jg. 5 | Schriftliche Subtraktion (Cornelsen Dreifach Mathe)</title>
+  <style>
+    /* =========================================================
+       1. GLOBAL RESET & FARB-SYSTEM
+       ========================================================= */
+    :root {
+      --bg-dark: #0f172a;
+      --bg-surface: #1e293b;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --success: #16a34a;
+      --danger: #dc2626;
+
+      /* Niveaustufen-Farben */
+      --orange-base: #ea580c;
+      --orange-dark: #c2410c;
+      --orange-bg: #fff7ed;
+      --orange-border: #fdba74;
+
+      --red-base: #9d174d;
+      --red-dark: #701a30;
+      --red-bg: #fdf2f8;
+      --red-border: #f472b6;
+
+      --purple-base: #9333ea;
+      --purple-dark: #581c87;
+      --purple-bg: #faf5ff;
+      --purple-border: #c084fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================
+       2. NAVIGATION & TOOLBAR (E-SCREEN)
+       ========================================================= */
+    header.no-print {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: #334155;
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .btn-nav:hover {
+      background: #334155;
+      border-color: #475569;
+    }
+    .btn-nav.active {
+      background: var(--accent-blue);
+      color: #0f172a;
+      border-color: var(--accent-blue);
+    }
+
+    .topic-select {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* =========================================================
+       3. HAUPT-CONTAINER (INTERAKTIV)
+       ========================================================= */
+    main.no-print {
+      flex: 1;
+      padding: 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    .view-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       4. PHASE 1: LEHRER-INPUT (E-SCREEN TAFELBILD)
+       ========================================================= */
+    .tafel-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      margin-bottom: 24px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .tafel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .tafel-title {
+      font-size: 1.6rem;
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .tafel-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      background: #0f172a;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.15s;
+    }
+    .btn-action:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .tafel-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 1024px) {
+      .tafel-grid { grid-template-columns: 1fr; }
+    }
+
+    .reveal-box {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .reveal-box.unlocked {
+      background: #ffffff;
+      border-style: solid;
+      border-color: #94a3b8;
+    }
+    .reveal-box .hidden-content {
+      display: none;
+    }
+    .reveal-box.unlocked .hidden-content {
+      display: block;
+    }
+    .reveal-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 16px;
+      cursor: pointer;
+    }
+    .reveal-box.unlocked .reveal-placeholder {
+      display: none;
+    }
+
+    .math-grid-visual {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: inline-grid;
+      grid-template-columns: repeat(4, 52px);
+      text-align: center;
+      background: #ffffff;
+      padding: 16px;
+      border: 2px solid #0f172a;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      user-select: none;
+      line-height: 1.4;
+    }
+    .math-grid-header {
+      background: #0f172a;
+      color: #38bdf8;
+      font-size: 1.1rem;
+      padding: 4px 0;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .math-carry {
+      font-size: 1.1rem;
+      color: var(--danger);
+      font-weight: 800;
+    }
+    .math-line {
+      grid-column: 1 / -1;
+      height: 3px;
+      background: #0f172a;
+      margin: 4px 0;
+    }
+    .math-diff {
+      color: var(--success);
+    }
+
+    .term-box {
+      background: #ecfeff;
+      border-left: 6px solid #06b6d4;
+      padding: 14px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 1.15rem;
+    }
+    .term-box strong {
+      color: #0e7490;
+    }
+
+    /* =========================================================
+       5. PHASE 2: GELEITETE ÜBUNGSAUFGABE (PLENUM)
+       ========================================================= */
+    .plenum-container {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    .guided-step {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      background: #f8fafc;
+      border-radius: 10px;
+      font-size: 1.1rem;
+    }
+    .step-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .math-input-box {
+      width: 58px;
+      height: 48px;
+      font-size: 1.5rem;
+      text-align: center;
+      font-weight: 700;
+      border: 2px solid #94a3b8;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.2s;
+    }
+    .math-input-box:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3);
+    }
+    .math-input-box.correct {
+      border-color: var(--success) !important;
+      background-color: #dcfce7 !important;
+      color: var(--success) !important;
+    }
+    .math-input-box.wrong {
+      border-color: var(--danger) !important;
+      background-color: #fee2e2 !important;
+      color: var(--danger) !important;
+    }
+
+    /* =========================================================
+       6. PHASE 3: SCHÜLER-ÜBUNGSSTATION (DIFFERENZIERT)
+       ========================================================= */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 1100px) {
+      .diff-grid { grid-template-columns: 1fr; }
+    }
+
+    .diff-column {
+      border-radius: 14px;
+      padding: 20px;
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .diff-column.orange {
+      background: var(--orange-bg);
+      border-color: var(--orange-border);
+    }
+    .diff-column.red {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+    .diff-column.purple {
+      background: var(--purple-bg);
+      border-color: var(--purple-border);
+    }
+
+    .diff-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      align-self: flex-start;
+    }
+    .diff-badge.orange { background: var(--orange-base); }
+    .diff-badge.red { background: var(--red-base); }
+    .diff-badge.purple { background: var(--purple-base); }
+
+    .exercise-card {
+      background: white;
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .exercise-task {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .exercise-help {
+      font-size: 0.9rem;
+      color: #64748b;
+      font-style: italic;
+      background: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border-left: 3px solid #94a3b8;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .text-input {
+      padding: 8px 12px;
+      font-size: 1rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      width: 140px;
+      font-weight: 600;
+    }
+
+    .feedback-msg {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 4px;
+      display: none;
+    }
+    .feedback-msg.show { display: block; }
+    .feedback-msg.success { color: var(--success); }
+    .feedback-msg.error { color: var(--danger); }
+
+    /* =========================================================
+       7. DRUCKCENTER CONTAINER (IM SCREEN MODUS)
+       ========================================================= */
+    .print-center-hub {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+    .print-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .print-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: #f8fafc;
+      transition: transform 0.2s;
+    }
+    .print-card:hover {
+      transform: translateY(-2px);
+      border-color: #94a3b8;
+    }
+    .print-btn {
+      background: #0f172a;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .print-btn:hover { background: #334155; }
+
+    /* =========================================================
+       8. DIN-A4-DRUCKARCHITEKTUR (CRITICAL & ENTKOPPELT)
+       ========================================================= */
+    #print-root {
+      display: none; /* Im Browser-Screen IMMER unsichtbar */
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 14mm 10mm 14mm;
+      }
+
+      /* Verstecke ALLES Interaktive */
+      .no-print, header, nav, main, .toolbar {
+        display: none !important;
+      }
+
+      /* Schalte den Druck-Root scharf */
+      #print-root {
+        display: block !important;
+        background: white !important;
+        color: black !important;
+        font-size: 11pt;
+      }
+
+      /* Nur das selektierte Blatt wird ausgegeben */
+      .print-sheet {
+        display: none !important;
+      }
+      .print-sheet.active-print-target {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 270mm;
+        page-break-after: avoid;
+        page-break-inside: avoid;
+      }
+
+      .print-header {
+        border-bottom: 2px solid #000;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .print-header-left h1 {
+        font-size: 17pt;
+        font-weight: 800;
+        margin-bottom: 2px;
+      }
+      .print-header-left p {
+        font-size: 9.5pt;
+        color: #444;
+      }
+      .print-header-fields {
+        display: flex;
+        gap: 16px;
+        font-size: 10pt;
+      }
+      .print-field {
+        border-bottom: 1px dotted #000;
+        min-width: 110px;
+        display: inline-block;
+      }
+
+      .print-badge-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .print-badge {
+        font-size: 9pt;
+        font-weight: 700;
+        padding: 3px 8px;
+        border: 1px solid #000;
+        border-radius: 4px;
+        text-transform: uppercase;
+      }
+
+      .print-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .print-task-block {
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 10px 14px;
+      }
+      .print-task-title {
+        font-size: 11pt;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      /* 5mm Kästchengitter-Hintergrund für Schüler-Rechnungen */
+      .math-grid-paper {
+        width: 100%;
+        height: 85px;
+        margin-top: 8px;
+        border: 1px solid #999;
+        background-color: #fff;
+        background-image: 
+          linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+          linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+        background-size: 5mm 5mm;
+      }
+      .math-grid-paper.tall {
+        height: 120px;
+      }
+
+      .print-footer {
+        border-top: 1.5px solid #000;
+        padding-top: 8px;
+        margin-top: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 9pt;
+      }
+      .self-eval {
+        display: flex;
+        gap: 18px;
+      }
+      .eval-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .checkbox-square {
+        width: 12px;
+        height: 12px;
+        border: 1.5px solid #000;
+        display: inline-block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       LEHRER- & SMARTBOARD-TOOLBAR (NO-PRINT)
+       ========================================================= -->
+  <header class="no-print">
+    <div class="brand-title">
+      <span>📐 E-Screen Mathe Jg. 5</span>
+      <span class="brand-badge">Cornelsen Dreifach Mathe | S. 41–49</span>
+    </div>
+
+    <!-- Thema-Auswahl -->
+    <select id="topicSelector" class="topic-select" onchange="switchTopic(this.value)">
+      <option value="thema1">1. Subtraktion ohne Übertrag (Grundbegriffe & Stellenwert)</option>
+      <option value="thema2">2. Subtraktion mit Übertrag (Ergänzungsverfahren & Entbündeln)</option>
+      <option value="thema3">3. Mehrere Subtrahenden & Rechenkontrolle (Überschlag / Probe)</option>
+    </select>
+
+    <!-- Modus-Umschaltung -->
+    <div class="nav-group">
+      <button class="btn-nav active" id="btnModeInput" onclick="setMode('input')">
+        🖥️ Phase 1: E-Screen Input
+      </button>
+      <button class="btn-nav" id="btnModePlenum" onclick="setMode('plenum')">
+        👥 Phase 2: Plenum-Übung
+      </button>
+      <button class="btn-nav" id="btnModeStation" onclick="setMode('station')">
+        ✏️ Phase 3: Schüler-Übung
+      </button>
+      <button class="btn-nav" id="btnModePrint" onclick="setMode('print')">
+        🖨️ Druckcenter (DIN A4)
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HAUPT-INHALTE E-SCREEN (NO-PRINT)
+       ========================================================= -->
+  <main class="no-print">
+
+    <!-- ==================== THEMA 1: OHNE ÜBERTRAG ==================== -->
+    <div id="thema1-container" class="topic-module">
+      
+      <!-- PHASE 1: INPUT-TAFELBILD -->
+      <section class="view-panel active" id="t1-input">
+        <div class="tafel-card">
+          <div class="tafel-header">
+            <div>
+              <span class="brand-badge" style="background:#e0f2fe; color:#0369a1;">Baustein 1 · Buch S. 41–43</span>
+              <h2 class="tafel-title">Schriftliche Subtraktion ohne Übertrag</h2>
+            </div>
+            <div class="tafel-controls">
+              <button class="btn-action" onclick="revealNextStep('t1')">▶ Schritt aufdecken</button>
+              <button class="btn-action btn-secondary" onclick="revealAllSteps('t1')">Alles zeigen</button>
+              <button class="btn-action btn-secondary" onclick="resetSteps('t1')">Zurücksetzen</button>
+            </div>
+          </div>
+
+          <div class="tafel-grid">
+            <!-- Linke Spalte -->
+            <div>
+              <div class="reveal-box unlocked" id="t1-step1">
+                <h3>1. Einstiegssituation</h3>
+                <p style="margin-top:8px; line-height: 1.5; font-size:1.1rem;">
+                  Die Klasse 5a sammelt Spenden für den Schulausflug. Das Ziel sind <strong>685 €</strong>. 
+                  Bisher wurden bereits <strong>342 €</strong> gesammelt. Wie viel Geld fehlt noch?
+                </p>
+                <div class="term-box">
+                  <strong>Rechnung:</strong> 685 € − 342 € = ?
+                </div>
+              </div>
+
+              <div class="reveal-box" id="t1-step2">
+                <div class="reveal-placeholder" onclick="unlockSingleBox('t1-step2')">
+                  🔒 Schritt 2: Mathematische Fachbegriffe aufdecken
+                </div>
+                <div class="hidden-content">
+                  <h3>2. Die Fachbegriffe der Subtraktion</h3>
+                  <div style="font-size: 1.25rem; font-weight: 700; margin: 12px 0; text-align: center;">
+                    <span style="color:#0284c7;">685</span> − <span style="color:#d97706;">342</span> = <span style="color:var(--success);">343</span>
+                  </div>
+                  <ul style="list-style: none; line-height: 1.8; font-size: 1.05rem;">
+                    <li>🔹 <strong style="color:#0284c7;">Minuend</strong>: Zahl, von der abgezogen wird (die Ausgangszahl).</li>
+                    <li>🔹 <strong style="color:#d97706;">Subtrahend</strong>: Zahl, die abgezogen wird (die Abzugszahl).</li>
+                    <li>🔹 <strong style="color:var(--success);">Differenz</strong>: Das Ergebnis der Minusaufgabe.</li>
+                  </ul>
+                  <div style="margin-top:10px; background:#f1f5f9; padding:8px 12px; border-radius:6px; font-size:0.95rem;">
+                    💡 <em>Merkhilfe:</em> „<strong>M</strong>inuend kommt im Alphabet vor <strong>S</strong>ubtrahend!“
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rechte Spalte -->
+            <div>
+              <div class="reveal-box" id="t1-step3">
+                <div class="reveal-placeholder" onclick="unlockSingleBox('t1-step3')">
+                  🔒 Schritt 3: Schriftliches Rechengitter & Sprechweise
+                </div>
+                <div class="hidden-content">
+                  <h3>3. Stellenwertgerechtes Untereinanderschreiben</h3>
+                  <p style="margin-bottom: 12px;">Wir beginnen <strong>immer rechts bei den Einern</strong>!</p>
+                  
+                  <div style="display:flex; justify-content:center; margin: 14px 0;">
+                    <div class="math-grid-visual">
+                      <div class="math-grid-header"></div>
+                      <div class="math-grid-header">H</div>
+                      <div class="math-grid-header">Z</div>
+                      <div class="math-grid-header">E</div>
+
+                      <div></div><div>6</div><div>8</div><div>5</div>
+                      <div>−</div><div>3</div><div>4</div><div>2</div>
+                      <div class="math-line"></div>
+                      <div>=</div>
+                      <div class="math-diff">3</div>
+                      <div class="math-diff">4</div>
+                      <div class="math-diff">3</div>
+                    </div>
+                  </div>
+
+                  <div style="background:#e0f2fe; padding:12px; border-radius:8px; font-size:1rem; line-height:1.5;">
+                    🗣️ <strong>Ergänzungs-Sprechweise (von unten nach oben):</strong><br>
+                    • Einer: „2 plus wie viel ist 5? — plus <strong>3</strong>.“ (Schreibe 3)<br>
+                    • Zehner: „4 plus wie viel ist 8? — plus <strong>4</strong>.“ (Schreibe 4)<br>
+                    • Hunderter: „3 plus wie viel ist 6? — plus <strong>3</strong>.“ (Schreibe 3)<br>
+                    Antwort: Es fehlen noch <strong>343 €</strong>.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHASE 2: GELEITETE PLENUM-ÜBUNG -->
+      <section class="view-panel" id="t1-plenum">
+        <div class="plenum-container">
+          <h2 style="margin-bottom:12px;">👥 Geleitete Übungsaufgabe am Smartboard</h2>
+          <p style="color:#64748b; margin-bottom: 20px;">
+            Gemeinsame Verständniskontrolle: Berechnet die Differenz aus <strong>876</strong> und <strong>254</strong>.
+          </p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:32px; align-items:center;">
+            <div class="math-grid-visual" style="font-size:2rem; grid-template-columns: repeat(4, 60px);">
+              <div class="math-grid-header"></div>
+              <div class="math-grid-header">H</div>
+              <div class="math-grid-header">Z</div>
+              <div class="math-grid-header">E</div>
+
+              <div></div><div>8</div><div>7</div><div>6</div>
+              <div>−</div><div>2</div><div>5</div><div>4</div>
+              <div class="math-line"></div>
+              <div>=</div>
+              <div><input type="text" id="p1-h" maxlength="1" class="math-input-box" placeholder="?"></div>
+              <div><input type="text" id="p1-z" maxlength="1" class="math-input-box" placeholder="?"></div>
+              <div><input type="text" id="p1-e" maxlength="1" class="math-input-box" placeholder="?"></div>
+            </div>
+
+            <div style="flex: 1; min-width: 300px;">
+              <div class="guided-step">
+                <div class="step-circle">1</div>
+                <div>Einer-Stelle: 4 plus <strong>wie viel</strong> ist 6?</div>
+              </div>
+              <div class="guided-step">
+                <div class="step-circle">2</div>
+                <div>Zehner-Stelle: 5 plus <strong>wie viel</strong> ist 7?</div>
+              </div>
+              <div class="guided-step">
+                <div class="step-circle">3</div>
+                <div>Hunderter-Stelle: 2 plus <strong>wie viel</strong> ist 8?</div>
+              </div>
+              
+              <div style="margin-top: 20px; display:flex; gap:12px;">
+                <button class="btn-action" onclick="checkPlenum1()">Ergebnis prüfen</button>
+                <button class="btn-action btn-secondary" onclick="solvePlenum1()">Lösung aufdecken</button>
+              </div>
+              <div id="p1-feedback" class="feedback-msg"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHASE 3: SCHÜLER-ÜBUNGSSTATION (DIFFERENZIERT) -->
+      <section class="view-panel" id="t1-station">
+        <div style="margin-bottom: 20px;">
+          <h2>✏️ Differenzierte Schüler-Übungsstation</h2>
+          <p style="color:#64748b;">Wähle dein Niveau: Orange (Standard), Rot (Erweitert) oder Lila (Experte).</p>
+        </div>
+
+        <div class="diff-grid">
+          <!-- ORANGE: REGELSTANDARD -->
+          <div class="diff-column orange">
+            <span class="diff-badge orange">Orange · Regelstandard</span>
+            
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 1: Einer zuerst</div>
+              <div class="exercise-help">Rechne von unten nach oben: 3 + ___ = 9</div>
+              <div class="input-row">
+                <span>789 − 453 = </span>
+                <input type="text" id="t1-or-1" class="text-input" placeholder="Ergebnis">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t1-or-1', '336')">Prüfen</button>
+              </div>
+              <span id="t1-or-1-fb" class="feedback-msg"></span>
+            </div>
+
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 2: Fachbegriffe</div>
+              <p style="font-size:0.95rem;">Der Minuend ist 967, der Subtrahend ist 621. Wie heißt die Differenz?</p>
+              <div class="input-row">
+                <input type="text" id="t1-or-2" class="text-input" placeholder="Differenz">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t1-or-2', '346')">Prüfen</button>
+              </div>
+              <span id="t1-or-2-fb" class="feedback-msg"></span>
+            </div>
+          </div>
+
+          <!-- ROT: ERWEITERTER STANDARD -->
+          <div class="diff-column red">
+            <span class="diff-badge red">Rot · Erweiterter Standard</span>
+            
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 1: Größere Zahlen</div>
+              <p style="font-size:0.95rem;">Berechne die Differenz aus 68 794 und 25 361.</p>
+              <div class="input-row">
+                <input type="text" id="t1-rd-1" class="text-input" placeholder="Ergebnis">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t1-rd-1', '43433')">Prüfen</button>
+              </div>
+              <span id="t1-rd-1-fb" class="feedback-msg"></span>
+            </div>
+
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 2: Lückenaufgabe</div>
+              <p style="font-size:0.95rem;">Welche Ziffer fehlt? 5 8 _ 4 − 2 3 5 1 = 3 5 2 3</p>
+              <div class="input-row">
+                <input type="text" id="t1-rd-2" class="text-input" style="width:70px;" placeholder="Ziffer">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t1-rd-2', '7')">Prüfen</button>
+              </div>
+              <span id="t1-rd-2-fb" class="feedback-msg"></span>
+            </div>
+          </div>
+
+          <!-- LILA: EXPERTENSTANDARD -->
+          <div class="diff-column purple">
+            <span class="diff-badge purple">Lila · Expertenstandard</span>
+            
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 1: Finde den Denkfehler</div>
+              <p style="font-size:0.9rem; line-height:1.4;">
+                Jonas rechnet: <em>„485 − 132: Ich rechne 5 − 2 = 3, 3 − 8 = 5, 4 − 1 = 3. Ergebnis: 353.“</em>
+                Welcher Fehler passierte an der Zehnerstelle?
+              </p>
+              <div class="exercise-help">Tipp: Wer wird von wem abgezogen?</div>
+              <div class="input-row">
+                <span>Richtiges Ergebnis: </span>
+                <input type="text" id="t1-pu-1" class="text-input" placeholder="Ergebnis">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t1-pu-1', '353')">Prüfen</button>
+              </div>
+              <span id="t1-pu-1-fb" class="feedback-msg"></span>
+            </div>
+
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 2: Argumentieren</div>
+              <p style="font-size:0.9rem;">
+                Mia behauptet: <em>„Wenn ich den Minuenden um 10 vergrößere und den Subtrahenden um 10 vergrößere, bleibt die Differenz exakt gleich.“</em>
+                Stimmt das? (ja / nein)
+              </p>
+              <div class="input-row">
+                <input type="text" id="t1-pu-2" class="text-input" placeholder="ja oder nein">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t1-pu-2', 'ja')">Prüfen</button>
+              </div>
+              <span id="t1-pu-2-fb" class="feedback-msg"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== THEMA 2: MIT ÜBERTRAG ==================== -->
+    <div id="thema2-container" class="topic-module" style="display:none;">
+      
+      <!-- PHASE 1: INPUT-TAFELBILD -->
+      <section class="view-panel active" id="t2-input">
+        <div class="tafel-card">
+          <div class="tafel-header">
+            <div>
+              <span class="brand-badge" style="background:#fce7f3; color:#9d174d;">Baustein 2 · Buch S. 44–46</span>
+              <h2 class="tafel-title">Schriftliche Subtraktion mit Übertrag</h2>
+            </div>
+            <div class="tafel-controls">
+              <button class="btn-action" onclick="revealNextStep('t2')">▶ Schritt aufdecken</button>
+              <button class="btn-action btn-secondary" onclick="revealAllSteps('t2')">Alles zeigen</button>
+              <button class="btn-action btn-secondary" onclick="resetSteps('t2')">Zurücksetzen</button>
+            </div>
+          </div>
+
+          <div class="tafel-grid">
+            <div>
+              <div class="reveal-box unlocked" id="t2-step1">
+                <h3>1. Das Problem: Die obere Ziffer ist kleiner!</h3>
+                <p style="margin-top:8px; line-height: 1.5; font-size:1.1rem;">
+                  Wir wollen rechnen: <strong>563 − 287</strong>.<br>
+                  An der Einerstelle stoßen wir auf die Frage: <em>„7 plus wie viel ist 3?“</em> — Das geht nicht im Einer-Bereich!
+                </p>
+                <div class="term-box">
+                  <strong>Die Lösung:</strong> Wir borgen uns einen Zehner (Übertrag 1) und rechnen zu <strong>13</strong>!
+                </div>
+              </div>
+
+              <div class="reveal-box" id="t2-step2">
+                <div class="reveal-placeholder" onclick="unlockSingleBox('t2-step2')">
+                  🔒 Schritt 2: Der Übertrag (Ergänzungsverfahren)
+                </div>
+                <div class="hidden-content">
+                  <h3>2. Die genaue Sprechweise</h3>
+                  <div style="background:#fdf2f8; border-left:4px solid var(--red-base); padding:12px; border-radius:6px; line-height:1.6;">
+                    1. <strong>Einer:</strong> „7 plus wie viel ist 13? — plus <strong>6</strong>, <strong>1 an</strong> (in die Übertragszeile).“<br>
+                    2. <strong>Zehner:</strong> Zuerst Übertrag addieren! „1 + 8 = 9. 9 plus wie viel ist 16? — plus <strong>7</strong>, <strong>1 an</strong>.“<br>
+                    3. <strong>Hunderter:</strong> „1 + 2 = 3. 3 plus wie viel ist 5? — plus <strong>2</strong>.“<br>
+                    <strong>Ergebnis: 276</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="reveal-box" id="t2-step3">
+                <div class="reveal-placeholder" onclick="unlockSingleBox('t2-step3')">
+                  🔒 Schritt 3: Tafel-Rechengitter mit Übertragszeile
+                </div>
+                <div class="hidden-content">
+                  <h3>3. Die Übertragszeile richtig notieren</h3>
+                  <div style="display:flex; justify-content:center; margin: 16px 0;">
+                    <div class="math-grid-visual">
+                      <div class="math-grid-header"></div>
+                      <div class="math-grid-header">H</div>
+                      <div class="math-grid-header">Z</div>
+                      <div class="math-grid-header">E</div>
+
+                      <div></div><div>5</div><div>6</div><div>3</div>
+                      <div>−</div><div>2</div><div>8</div><div>7</div>
+                      <div style="font-size:0.9rem; color:#64748b;">Ü:</div>
+                      <div class="math-carry">1</div>
+                      <div class="math-carry">1</div>
+                      <div></div>
+                      <div class="math-line"></div>
+                      <div>=</div>
+                      <div class="math-diff">2</div>
+                      <div class="math-diff">7</div>
+                      <div class="math-diff">6</div>
+                    </div>
+                  </div>
+                  <div style="background:#fef2f2; border:1px solid #f87171; padding:10px; border-radius:6px; font-size:0.95rem;">
+                    ⚠️ <strong>Typische Hürde:</strong> Übertrag nicht vergessen dazuzuzählen, BEVOR man ergänzt!
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHASE 2: GELEITETE PLENUM-ÜBUNG -->
+      <section class="view-panel" id="t2-plenum">
+        <div class="plenum-container">
+          <h2 style="margin-bottom:12px;">👥 Plenum: Übertrag über die Null meistern</h2>
+          <p style="color:#64748b; margin-bottom: 20px;">
+            Gemeinsame Musteraufgabe: <strong>504 − 238</strong>.
+          </p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:32px; align-items:center;">
+            <div class="math-grid-visual" style="font-size:2rem; grid-template-columns: repeat(4, 60px);">
+              <div class="math-grid-header"></div>
+              <div class="math-grid-header">H</div>
+              <div class="math-grid-header">Z</div>
+              <div class="math-grid-header">E</div>
+
+              <div></div><div>5</div><div>0</div><div>4</div>
+              <div>−</div><div>2</div><div>3</div><div>8</div>
+              <div style="font-size:0.9rem; color:#64748b;">Ü:</div>
+              <div><input type="text" id="p2-uh" maxlength="1" class="math-input-box" style="color:red; height:34px;" placeholder="?"></div>
+              <div><input type="text" id="p2-uz" maxlength="1" class="math-input-box" style="color:red; height:34px;" placeholder="?"></div>
+              <div></div>
+              <div class="math-line"></div>
+              <div>=</div>
+              <div><input type="text" id="p2-h" maxlength="1" class="math-input-box" placeholder="?"></div>
+              <div><input type="text" id="p2-z" maxlength="1" class="math-input-box" placeholder="?"></div>
+              <div><input type="text" id="p2-e" maxlength="1" class="math-input-box" placeholder="?"></div>
+            </div>
+
+            <div style="flex: 1; min-width: 300px;">
+              <div class="guided-step">
+                <div class="step-circle">1</div>
+                <div>Einer: 8 bis 14 = <strong>6</strong>, Übertrag <strong>1</strong> Zehner.</div>
+              </div>
+              <div class="guided-step">
+                <div class="step-circle">2</div>
+                <div>Zehner: 1 (Ü) + 3 = 4. 4 bis 10 = <strong>6</strong>, Übertrag <strong>1</strong> Hunderter.</div>
+              </div>
+              <div class="guided-step">
+                <div class="step-circle">3</div>
+                <div>Hunderter: 1 (Ü) + 2 = 3. 3 bis 5 = <strong>2</strong>.</div>
+              </div>
+              
+              <div style="margin-top: 20px; display:flex; gap:12px;">
+                <button class="btn-action" onclick="checkPlenum2()">Prüfen</button>
+                <button class="btn-action btn-secondary" onclick="solvePlenum2()">Lösung zeigen</button>
+              </div>
+              <div id="p2-feedback" class="feedback-msg"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHASE 3: SCHÜLER-ÜBUNGSSTATION -->
+      <section class="view-panel" id="t2-station">
+        <div class="diff-grid">
+          <!-- ORANGE -->
+          <div class="diff-column orange">
+            <span class="diff-badge orange">Orange · Regelstandard</span>
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 1: Ein einfacher Übertrag</div>
+              <div class="exercise-help">Einer: 7 bis 12 = 5 (1 gemerkt)</div>
+              <div class="input-row">
+                <span>652 − 237 = </span>
+                <input type="text" id="t2-or-1" class="text-input" placeholder="Ergebnis">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t2-or-1', '415')">Prüfen</button>
+              </div>
+              <span id="t2-or-1-fb" class="feedback-msg"></span>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 2: Sachaufgabe</div>
+              <p style="font-size:0.9rem;">Ein Fahrrad kostet 435 €. Im Angebot ist es um 168 € reduziert. Neuer Preis?</p>
+              <div class="input-row">
+                <input type="text" id="t2-or-2" class="text-input" placeholder="€">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t2-or-2', '267')">Prüfen</button>
+              </div>
+              <span id="t2-or-2-fb" class="feedback-msg"></span>
+            </div>
+          </div>
+
+          <!-- ROT -->
+          <div class="diff-column red">
+            <span class="diff-badge red">Rot · Erweiterter Standard</span>
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 1: Zweifacher Übertrag</div>
+              <p style="font-size:0.95rem;">Berechne schriftlich: 7 142 − 3 586</p>
+              <div class="input-row">
+                <input type="text" id="t2-rd-1" class="text-input" placeholder="Ergebnis">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t2-rd-1', '3556')">Prüfen</button>
+              </div>
+              <span id="t2-rd-1-fb" class="feedback-msg"></span>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 2: Subtraktion von Stufenzahlen</div>
+              <p style="font-size:0.95rem;">Berechne: 1 000 − 473</p>
+              <div class="input-row">
+                <input type="text" id="t2-rd-2" class="text-input" placeholder="Ergebnis">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t2-rd-2', '527')">Prüfen</button>
+              </div>
+              <span id="t2-rd-2-fb" class="feedback-msg"></span>
+            </div>
+          </div>
+
+          <!-- LILA -->
+          <div class="diff-column purple">
+            <span class="diff-badge purple">Lila · Expertenstandard</span>
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 1: Kryptogramm (Ziffernrätsel)</div>
+              <p style="font-size:0.9rem;">
+                Finde die Ziffer A: <br>
+                <strong>4 A 2 − 1 8 5 = 2 4 7</strong>
+              </p>
+              <div class="input-row">
+                <span>A = </span>
+                <input type="text" id="t2-pu-1" class="text-input" style="width:60px;" placeholder="?">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t2-pu-1', '3')">Prüfen</button>
+              </div>
+              <span id="t2-pu-1-fb" class="feedback-msg"></span>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 2: Fehlerfahndung</div>
+              <p style="font-size:0.9rem;">
+                Paul rechnet: 803 − 257 = 654. Er hat an einer Stelle vergessen, den Übertrag zu notieren. Wie lautet das echte Ergebnis?
+              </p>
+              <div class="input-row">
+                <input type="text" id="t2-pu-2" class="text-input" placeholder="Ergebnis">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t2-pu-2', '546')">Prüfen</button>
+              </div>
+              <span id="t2-pu-2-fb" class="feedback-msg"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== THEMA 3: MEHRERE SUBTRAHENDEN & KONTROLLE ==================== -->
+    <div id="thema3-container" class="topic-module" style="display:none;">
+      
+      <!-- PHASE 1: INPUT-TAFELBILD -->
+      <section class="view-panel active" id="t3-input">
+        <div class="tafel-card">
+          <div class="tafel-header">
+            <div>
+              <span class="brand-badge" style="background:#f3e8ff; color:#7e22ce;">Baustein 3 · Buch S. 47–49</span>
+              <h2 class="tafel-title">Mehrere Subtrahenden, Überschlag & Probe</h2>
+            </div>
+            <div class="tafel-controls">
+              <button class="btn-action" onclick="revealNextStep('t3')">▶ Schritt aufdecken</button>
+              <button class="btn-action btn-secondary" onclick="revealAllSteps('t3')">Alles zeigen</button>
+              <button class="btn-action btn-secondary" onclick="resetSteps('t3')">Zurücksetzen</button>
+            </div>
+          </div>
+
+          <div class="tafel-grid">
+            <div>
+              <div class="reveal-box unlocked" id="t3-step1">
+                <h3>1. Mehrere Subtrahenden gleichzeitig abziehen</h3>
+                <p style="margin-top:8px; line-height: 1.5; font-size:1.05rem;">
+                  Herr Meyer hat <strong>950 €</strong> auf dem Konto. Er bezahlt Strom (<strong>145 €</strong>) und Miete (<strong>520 €</strong>).
+                  <br>Term: <strong>950 € − 145 € − 520 €</strong>
+                </p>
+                <div class="term-box">
+                  <strong>Goldene Regel:</strong> Man zählt zuerst alle Subtrahenden zusammen und ergänzt dann zum Minuenden!
+                </div>
+              </div>
+
+              <div class="reveal-box" id="t3-step2">
+                <div class="reveal-placeholder" onclick="unlockSingleBox('t3-step2')">
+                  🔒 Schritt 2: Das Rechengitter für 2 Subtrahenden
+                </div>
+                <div class="hidden-content">
+                  <div style="display:flex; justify-content:center; margin:12px 0;">
+                    <div class="math-grid-visual" style="grid-template-columns: repeat(4, 52px);">
+                      <div class="math-grid-header"></div><div class="math-grid-header">H</div><div class="math-grid-header">Z</div><div class="math-grid-header">E</div>
+                      <div></div><div>9</div><div>5</div><div>0</div>
+                      <div>−</div><div>1</div><div>4</div><div>5</div>
+                      <div>−</div><div>5</div><div>2</div><div>0</div>
+                      <div style="font-size:0.8rem; color:#dc2626;">Ü:</div><div></div><div class="math-carry">1</div><div></div>
+                      <div class="math-line"></div>
+                      <div>=</div><div class="math-diff">2</div><div class="math-diff">8</div><div class="math-diff">5</div>
+                    </div>
+                  </div>
+                  <p style="font-size:0.95rem; background:#f8fafc; padding:8px; border-radius:6px;">
+                    🗣️ <strong>Einer:</strong> 0 + 5 = 5. 5 bis 10 = <strong>5</strong>, 1 an.<br>
+                    🗣️ <strong>Zehner:</strong> 1 (Ü) + 2 + 4 = 7. 7 bis 15 = <strong>8</strong>, 1 an.<br>
+                    🗣️ <strong>Hunderter:</strong> 1 (Ü) + 5 + 1 = 7. 7 bis 9 = <strong>2</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="reveal-box" id="t3-step3">
+                <div class="reveal-placeholder" onclick="unlockSingleBox('t3-step3')">
+                  🔒 Schritt 3: Zwei Wege der Ergebniskontrolle
+                </div>
+                <div class="hidden-content">
+                  <h3>3. Überschlag & Probe</h3>
+                  <div style="margin-top:10px; display:flex; flex-direction:column; gap:10px;">
+                    <div style="background:#ecfdf5; border-left:4px solid var(--success); padding:10px; border-radius:4px;">
+                      <strong>A) Der Überschlag (Ü): Vorher schätzen!</strong><br>
+                      Runde auf passende Hunderter:<br>
+                      950 − 145 − 520 ≈ 1 000 − 100 − 500 = <strong>400</strong> (bzw. 950 − 150 − 520 = 280).
+                    </div>
+                    <div style="background:#eff6ff; border-left:4px solid #3b82f6; padding:10px; border-radius:4px;">
+                      <strong>B) Die Probe (P): Umkehraufgabe mit Plus!</strong><br>
+                      Differenz + alle Subtrahenden = Minuend!<br>
+                      285 + 520 + 145 = <strong>950 €</strong> ✔️ (Stimmt genau!)
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHASE 2: PLENUM -->
+      <section class="view-panel" id="t3-plenum">
+        <div class="plenum-container">
+          <h2>👥 Plenum: Mehrere Subtrahenden & Probe gemeinsam rechnen</h2>
+          <p style="color:#64748b; margin: 12px 0 20px;">
+            Berechne: <strong>845 − 231 − 362</strong>.
+          </p>
+          <div style="display:flex; gap:30px; align-items:center; flex-wrap:wrap;">
+            <div class="math-grid-visual" style="font-size:2rem; grid-template-columns: repeat(4, 60px);">
+              <div class="math-grid-header"></div><div class="math-grid-header">H</div><div class="math-grid-header">Z</div><div class="math-grid-header">E</div>
+              <div></div><div>8</div><div>4</div><div>5</div>
+              <div>−</div><div>2</div><div>3</div><div>1</div>
+              <div>−</div><div>3</div><div>6</div><div>2</div>
+              <div style="font-size:0.8rem; color:#dc2626;">Ü:</div>
+              <div><input type="text" id="p3-uh" maxlength="1" class="math-input-box" style="height:32px; color:red;" placeholder="?"></div>
+              <div></div><div></div>
+              <div class="math-line"></div>
+              <div>=</div>
+              <div><input type="text" id="p3-h" maxlength="1" class="math-input-box" placeholder="?"></div>
+              <div><input type="text" id="p3-z" maxlength="1" class="math-input-box" placeholder="?"></div>
+              <div><input type="text" id="p3-e" maxlength="1" class="math-input-box" placeholder="?"></div>
+            </div>
+
+            <div style="flex:1; min-width:300px;">
+              <p style="font-size:1.1rem; line-height:1.6;">
+                1. Einer: 2 + 1 = 3. 3 bis 5 = <strong>2</strong>.<br>
+                2. Zehner: 6 + 3 = 9. 9 bis 14 = <strong>5</strong>, 1 Hunderter gemerkt!<br>
+                3. Hunderter: 1 (Ü) + 3 + 2 = 6. 6 bis 8 = <strong>2</strong>.
+              </p>
+              <div style="margin-top:20px; display:flex; gap:12px;">
+                <button class="btn-action" onclick="checkPlenum3()">Prüfen</button>
+                <button class="btn-action btn-secondary" onclick="solvePlenum3()">Lösung zeigen</button>
+              </div>
+              <div id="p3-feedback" class="feedback-msg"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHASE 3: SCHÜLER-ÜBUNGSSTATION -->
+      <section class="view-panel" id="t3-station">
+        <div class="diff-grid">
+          <div class="diff-column orange">
+            <span class="diff-badge orange">Orange · Regelstandard</span>
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 1: Drei Zahlen subtrahieren</div>
+              <p style="font-size:0.9rem;">768 − 124 − 231 = ?</p>
+              <div class="input-row">
+                <input type="text" id="t3-or-1" class="text-input" placeholder="Ergebnis">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t3-or-1', '413')">Prüfen</button>
+              </div>
+              <span id="t3-or-1-fb" class="feedback-msg"></span>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 2: Probe machen</div>
+              <p style="font-size:0.9rem;">Rechnung: 500 − 150 = 350. Welche Plusaufgabe ist die Probe?</p>
+              <div class="exercise-help">Differenz + Subtrahend = ?</div>
+              <div class="input-row">
+                <input type="text" id="t3-or-2" class="text-input" placeholder="350 + 150 = 500" style="width:160px;">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimpleNormalize('t3-or-2', '350+150=500')">Prüfen</button>
+              </div>
+              <span id="t3-or-2-fb" class="feedback-msg"></span>
+            </div>
+          </div>
+
+          <div class="diff-column red">
+            <span class="diff-badge red">Rot · Erweiterter Standard</span>
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 1: Einkauf mit Geldscheinen</div>
+              <p style="font-size:0.9rem;">
+                Du bezahlst mit einem 100-€-Schein: Buch (18 €), Rucksack (45 €) und Stifte (12 €). Restgeld?
+              </p>
+              <div class="input-row">
+                <input type="text" id="t3-rd-1" class="text-input" placeholder="€">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t3-rd-1', '25')">Prüfen</button>
+              </div>
+              <span id="t3-rd-1-fb" class="feedback-msg"></span>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 2: Überschlag als Schranke</div>
+              <p style="font-size:0.9rem;">Welcher Überschlag passt am besten zu 8 912 − 3 095? (A: 5 000 / B: 5 800 / C: 6 000)</p>
+              <div class="input-row">
+                <input type="text" id="t3-rd-2" class="text-input" style="width:70px;" placeholder="A/B/C">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t3-rd-2', 'B')">Prüfen</button>
+              </div>
+              <span id="t3-rd-2-fb" class="feedback-msg"></span>
+            </div>
+          </div>
+
+          <div class="diff-column purple">
+            <span class="diff-badge purple">Lila · Expertenstandard</span>
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 1: Klammern setzen</div>
+              <p style="font-size:0.9rem;">
+                Stimmt der Term? <br>
+                <strong>1 000 − 300 − 200 = 1 000 − (300 + 200)</strong><br>
+                Antworte mit <em>wahr</em> oder <em>falsch</em>.
+              </p>
+              <div class="input-row">
+                <input type="text" id="t3-pu-1" class="text-input" placeholder="wahr/falsch">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t3-pu-1', 'wahr')">Prüfen</button>
+              </div>
+              <span id="t3-pu-1-fb" class="feedback-msg"></span>
+            </div>
+            <div class="exercise-card">
+              <div class="exercise-task">Aufgabe 2: Zahlensuche</div>
+              <p style="font-size:0.9rem;">
+                Subtrahiert man von einer Zahl erst 240 und dann 160, so erhält man 500. Wie hieß die Startzahl?
+              </p>
+              <div class="input-row">
+                <input type="text" id="t3-pu-2" class="text-input" placeholder="Startzahl">
+                <button class="btn-action" style="padding:6px 12px;" onclick="checkSimple('t3-pu-2', '900')">Prüfen</button>
+              </div>
+              <span id="t3-pu-2-fb" class="feedback-msg"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== DRUCKCENTER-ÜBERSICHT (NO-PRINT VIEW) ==================== -->
+    <section class="view-panel" id="view-printcenter">
+      <div class="print-center-hub">
+        <h2 style="font-size: 1.5rem; margin-bottom: 8px;">🖨️ DIN-A4-Druckcenter (Isolierter PDF-Export)</h2>
+        <p style="color:#64748b; line-height:1.5;">
+          Jede Kopiervorlage ist als <strong>Einzelseite DIN A4</strong> mit Kopfzeile, 5-mm-Rechenkästchenraster und Selbsteinschätzungs-Fußzeile formatiert. 
+          Ein Klick isoliert exakt das gewählte Blatt und öffnet den Systemdruckdialog (Strg + P / PDF drucken).
+        </p>
+
+        <div class="print-grid">
+          <!-- Blatt 1 -->
+          <div class="print-card">
+            <div>
+              <span class="diff-badge" style="background:#0284c7;">Merkblatt</span>
+              <h3 style="margin:10px 0 6px;">Thema 1: Schriftliche Subtraktion</h3>
+              <p style="font-size:0.9rem; color:#64748b;">Fachbegriffe, Stellenwerttafel und Sprechweise auf einen Blick.</p>
+            </div>
+            <button class="print-btn" onclick="printSheet('print-merkblatt-1')">📄 Drucken (DIN A4)</button>
+          </div>
+
+          <!-- Blatt 2 -->
+          <div class="print-card">
+            <div>
+              <span class="diff-badge orange">Orange</span>
+              <h3 style="margin:10px 0 6px;">Übungsblatt: Regelstandard</h3>
+              <p style="font-size:0.9rem; color:#64748b;">Subtraktion mit und ohne Übertrag, Rechengerüste mit Hilfen.</p>
+            </div>
+            <button class="print-btn" onclick="printSheet('print-ab-orange')">📄 Drucken (DIN A4)</button>
+          </div>
+
+          <!-- Blatt 3 -->
+          <div class="print-card">
+            <div>
+              <span class="diff-badge red">Rot</span>
+              <h3 style="margin:10px 0 6px;">Übungsblatt: Erweitert</h3>
+              <p style="font-size:0.9rem; color:#64748b;">Größere Zahlen, Überträge über die Null, Textaufgaben.</p>
+            </div>
+            <button class="print-btn" onclick="printSheet('print-ab-red')">📄 Drucken (DIN A4)</button>
+          </div>
+
+          <!-- Blatt 4 -->
+          <div class="print-card">
+            <div>
+              <span class="diff-badge purple">Lila</span>
+              <h3 style="margin:10px 0 6px;">Übungsblatt: Expertenstandard</h3>
+              <p style="font-size:0.9rem; color:#64748b;">Fehleranalyse, Ziffernrätsel, mathematisches Argumentieren.</p>
+            </div>
+            <button class="print-btn" onclick="printSheet('print-ab-purple')">📄 Drucken (DIN A4)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       SEPARATES DIN-A4-DRUCK-ROOT (ENTKOPPELT & REIN DRUCKBAR)
+       ========================================================= -->
+  <div id="print-root">
+
+    <!-- 1. MERKBLATT DRUCKSEITE -->
+    <div class="print-sheet" id="print-merkblatt-1">
+      <div class="print-header">
+        <div class="print-header-left">
+          <h1>Mathematik Jg. 5 · Merk- & Infoblatt</h1>
+          <p>Cornelsen Dreifach Mathe · Baustein: Schriftliche Subtraktion</p>
+        </div>
+        <div class="print-header-fields">
+          <div>Name: <span class="print-field" style="min-width:140px;"></span></div>
+          <div>Klasse: <span class="print-field" style="min-width:50px;">5__</span></div>
+          <div>Datum: <span class="print-field" style="min-width:80px;"></span></div>
+        </div>
+      </div>
+
+      <div class="print-content">
+        <div class="print-task-block">
+          <div class="print-task-title">1. Fachbegriffe der Subtraktion</div>
+          <p style="font-size:12pt; text-align:center; margin: 6px 0;">
+            <strong>685 (Minuend)  −  342 (Subtrahend)  =  343 (Differenz)</strong>
+          </p>
+          <ul style="margin-left: 20px; font-size:10pt; line-height: 1.5;">
+            <li><strong>Minuend:</strong> Die Zahl, von der abgezogen wird (steht immer oben bzw. vorne).</li>
+            <li><strong>Subtrahend:</strong> Die Zahl, die abgezogen wird.</li>
+            <li><strong>Differenz:</strong> Das Ergebnis der Minusaufgabe.</li>
+          </ul>
+        </div>
+
+        <div class="print-task-block">
+          <div class="print-task-title">2. Schritt-für-Schritt-Anleitung mit Übertrag</div>
+          <div style="display:flex; justify-content:space-around; align-items:center; margin: 10px 0;">
+            <div style="font-family:monospace; font-size:14pt; border:1px solid #000; padding:8px 14px;">
+              &nbsp; H Z E<br>
+              &nbsp; 5 6 3<br>
+              − 2 8 7<br>
+              <span style="font-size:10pt;">Ü:</span> 1 1 &nbsp;<br>
+              -------<br>
+              = 2 7 6
+            </div>
+            <div style="font-size:10pt; line-height:1.6; max-width:60%;">
+              <strong>Die Sprechweise (von unten nach oben):</strong><br>
+              1. <em>Einer:</em> 7 plus wie viel ist 13? — plus <strong>6</strong>, 1 Zehner gemerkt.<br>
+              2. <em>Zehner:</em> 1 (gemerkt) + 8 = 9. 9 plus wie viel ist 16? — plus <strong>7</strong>, 1 Hunderter gemerkt.<br>
+              3. <em>Hunderter:</em> 1 (gemerkt) + 2 = 3. 3 plus wie viel ist 5? — plus <strong>2</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="print-task-block">
+          <div class="print-task-title">3. Mein Merkeintrag & Notizen</div>
+          <div class="math-grid-paper tall"></div>
+        </div>
+      </div>
+
+      <div class="print-footer">
+        <div class="self-eval">
+          <span style="font-weight:700;">Selbsteinschätzung:</span>
+          <span class="eval-box"><span class="checkbox-square"></span> Ich kann die Fachbegriffe sicher benennen</span>
+          <span class="eval-box"><span class="checkbox-square"></span> Ich brauche noch Hilfe beim Übertrag</span>
+        </div>
+        <div>Unterschrift: _______________________</div>
+      </div>
+    </div>
+
+    <!-- 2. ARBEITSBLATT ORANGE (REGELSTANDARD) -->
+    <div class="print-sheet" id="print-ab-orange">
+      <div class="print-header">
+        <div class="print-header-left">
+          <h1>Mathematik 5 · Arbeitsblatt</h1>
+          <p>Thema: Schriftliche Subtraktion (Grundlegendes Niveau)</p>
+        </div>
+        <div class="print-header-fields">
+          <div>Name: <span class="print-field" style="min-width:130px;"></span></div>
+          <div>Klasse: <span class="print-field" style="min-width:40px;">5__</span></div>
+          <div>Datum: <span class="print-field" style="min-width:70px;"></span></div>
+        </div>
+      </div>
+
+      <div class="print-badge-row">
+        <span class="print-badge" style="background:#fed7aa;">Niveaustufe: Orange (Regelstandard)</span>
+        <span style="font-size:9pt;">Hilfe: Achte darauf, stellenwertgerecht untereinander zu schreiben!</span>
+      </div>
+
+      <div class="print-content">
+        <div class="print-task-block">
+          <div class="print-task-title">Aufgabe 1: Schriftliche Subtraktion ohne Übertrag</div>
+          <p style="font-size:10pt;">Schreibe stellenwertgerecht untereinander und rechne von unten nach oben.</p>
+          <div style="display:flex; justify-content:space-between; margin-top:8px; font-weight:700;">
+            <span>a) 879 − 345</span>
+            <span>b) 694 − 271</span>
+            <span>c) 587 − 304</span>
+          </div>
+          <div class="math-grid-paper"></div>
+        </div>
+
+        <div class="print-task-block">
+          <div class="print-task-title">Aufgabe 2: Subtraktion mit genau einem Übertrag</div>
+          <p style="font-size:10pt;">Vergiss nicht, die kleine Übertrags-Eins auf die gestrichelte Zeile zu schreiben.</p>
+          <div style="display:flex; justify-content:space-between; margin-top:8px; font-weight:700;">
+            <span>a) 752 − 328</span>
+            <span>b) 841 − 519</span>
+            <span>c) 493 − 257</span>
+          </div>
+          <div class="math-grid-paper"></div>
+        </div>
+
+        <div class="print-task-block">
+          <div class="print-task-title">Aufgabe 3: Sachaufgabe mit Antwortsatz</div>
+          <p style="font-size:10pt;">
+            In der Schulaula stehen 480 Stühle. Für die Aufführung haben sich bisher 258 Eltern angemeldet. 
+            Wie viele Plätze bleiben noch frei?
+          </p>
+          <div class="math-grid-paper"></div>
+          <p style="margin-top:6px; font-size:10pt;">Antwort: ____________________________________________________________________________________</p>
+        </div>
+      </div>
+
+      <div class="print-footer">
+        <div class="self-eval">
+          <span style="font-weight:700;">Selbsteinschätzung:</span>
+          <span class="eval-box"><span class="checkbox-square"></span> Das kann ich sicher</span>
+          <span class="eval-box"><span class="checkbox-square"></span> Hier brauche ich noch Hilfe</span>
+        </div>
+        <div>Unterschrift: _______________________</div>
+      </div>
+    </div>
+
+    <!-- 3. ARBEITSBLATT ROT (ERWEITERT) -->
+    <div class="print-sheet" id="print-ab-red">
+      <div class="print-header">
+        <div class="print-header-left">
+          <h1>Mathematik 5 · Arbeitsblatt</h1>
+          <p>Thema: Schriftliche Subtraktion (Erweiterter Standard)</p>
+        </div>
+        <div class="print-header-fields">
+          <div>Name: <span class="print-field" style="min-width:130px;"></span></div>
+          <div>Klasse: <span class="print-field" style="min-width:40px;">5__</span></div>
+          <div>Datum: <span class="print-field" style="min-width:70px;"></span></div>
+        </div>
+      </div>
+
+      <div class="print-badge-row">
+        <span class="print-badge" style="background:#fbcfe8;">Niveaustufe: Rot (Erweitert)</span>
+        <span style="font-size:9pt;">Schwerpunkt: Mehrere Überträge & Entbündeln über die Null</span>
+      </div>
+
+      <div class="print-content">
+        <div class="print-task-block">
+          <div class="print-task-title">Aufgabe 1: Mehrere Überträge & Tausenderzahlen</div>
+          <p style="font-size:10pt;">Rechne exakt im Kästchengitter. Führe bei Teilaufgabe c) zuerst einen Überschlag durch.</p>
+          <div style="display:flex; justify-content:space-between; margin-top:8px; font-weight:700;">
+            <span>a) 6 324 − 2 785</span>
+            <span>b) 8 043 − 3 467</span>
+            <span>c) 14 502 − 8 739 (Ü: _________)</span>
+          </div>
+          <div class="math-grid-paper tall"></div>
+        </div>
+
+        <div class="print-task-block">
+          <div class="print-task-title">Aufgabe 2: Subtraktion von Stufenzahlen (Zehner- und Hunderterübergang)</div>
+          <div style="display:flex; justify-content:space-between; margin-top:8px; font-weight:700;">
+            <span>a) 1 000 − 348</span>
+            <span>b) 10 000 − 4 285</span>
+          </div>
+          <div class="math-grid-paper"></div>
+        </div>
+
+        <div class="print-task-block">
+          <div class="print-task-title">Aufgabe 3: Mehrere Subtrahenden & Rechenprobe</div>
+          <p style="font-size:10pt;">Berechne 945 − 238 − 412 und weise die Richtigkeit durch eine Plus-Probe nach.</p>
+          <div class="math-grid-paper"></div>
+        </div>
+      </div>
+
+      <div class="print-footer">
+        <div class="self-eval">
+          <span style="font-weight:700;">Selbsteinschätzung:</span>
+          <span class="eval-box"><span class="checkbox-square"></span> Das kann ich sicher</span>
+          <span class="eval-box"><span class="checkbox-square"></span> Hier brauche ich noch Hilfe</span>
+        </div>
+        <div>Unterschrift: _______________________</div>
+      </div>
+    </div>
+
+    <!-- 4. ARBEITSBLATT LILA (EXPERTENSTANDARD) -->
+    <div class="print-sheet" id="print-ab-purple">
+      <div class="print-header">
+        <div class="print-header-left">
+          <h1>Mathematik 5 · Arbeitsblatt</h1>
+          <p>Thema: Schriftliche Subtraktion (Expertenstandard / Transfer)</p>
+        </div>
+        <div class="print-header-fields">
+          <div>Name: <span class="print-field" style="min-width:130px;"></span></div>
+          <div>Klasse: <span class="print-field" style="min-width:40px;">5__</span></div>
+          <div>Datum: <span class="print-field" style="min-width:70px;"></span></div>
+        </div>
+      </div>
+
+      <div class="print-badge-row">
+        <span class="print-badge" style="background:#e9d5ff;">Niveaustufe: Lila (Expertenstandard)</span>
+        <span style="font-size:9pt;">Schwerpunkt: Fehleranalyse, Argumentieren und Umkehraufgaben</span>
+      </div>
+
+      <div class="print-content">
+        <div class="print-task-block">
+          <div class="print-task-title">Aufgabe 1: Detektiv-Arbeit – Finde den Rechenfehler</div>
+          <p style="font-size:10pt; line-height:1.4;">
+            Leonie hat folgende Aufgabe gerechnet: <strong>704 − 358 = 456</strong>.<br>
+            Erkläre genau in ganzen Sätzen, welcher Denkfehler ihr an der Zehner- und Hunderterstelle unterlaufen ist. Korrigiere die Rechnung anschließend im Kästchengitter.
+          </p>
+          <p style="font-size:10pt; margin-top:4px;">Erklärung: __________________________________________________________________________________<br>
+          _____________________________________________________________________________________________</p>
+          <div class="math-grid-paper"></div>
+        </div>
+
+        <div class="print-task-block">
+          <div class="print-task-title">Aufgabe 2: Das Zahlenrätsel (Kryptogramm)</div>
+          <p style="font-size:10pt;">
+            Jeder Buchstabe steht für eine Ziffer von 0 bis 9. Gleiche Buchstaben bedeuten gleiche Ziffern.<br>
+            Finde die Ziffern für <strong>A</strong> und <strong>B</strong> heraus:
+            &nbsp; &nbsp; <strong>6 A 4 − 2 7 B = 3 5 8</strong>
+          </p>
+          <div style="font-size:10pt; margin: 4px 0;"><strong>A = _____ &nbsp; &nbsp; B = _____</strong> &nbsp; Begründung / Rechenweg:</div>
+          <div class="math-grid-paper"></div>
+        </div>
+
+        <div class="print-task-block">
+          <div class="print-task-title">Aufgabe 3: Mathematisches Argumentieren</div>
+          <p style="font-size:10pt;">
+            Felix behauptet: <em>„Wenn man von einer Zahl zwei Subtrahenden abzieht, darf man die beiden Subtrahenden zuerst zusammenzählen.“</em><br>
+            Gilt das immer? Finde ein eigenes Zahlenbeispiel mit Termen, um seine Aussage zu beweisen.
+          </p>
+          <div class="math-grid-paper"></div>
+        </div>
+      </div>
+
+      <div class="print-footer">
+        <div class="self-eval">
+          <span style="font-weight:700;">Selbsteinschätzung:</span>
+          <span class="eval-box"><span class="checkbox-square"></span> Das kann ich sicher</span>
+          <span class="eval-box"><span class="checkbox-square"></span> Hier brauche ich noch Hilfe</span>
+        </div>
+        <div>Unterschrift: _______________________</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: INTERAKTION, TAFELBILD-STEUERUNG & DRUCK
+       ========================================================= -->
+  <script>
+    // --- 1. MODUS- & THEMA-STEUERUNG ---
+    let currentTopic = 'thema1';
+    let currentMode = 'input';
+
+    function switchTopic(topicId) {
+      currentTopic = topicId;
+      document.querySelectorAll('.topic-module').forEach(el => el.style.display = 'none');
+      const target = document.getElementById(topicId + '-container');
+      if (target) target.style.display = 'block';
+
+      setMode(currentMode === 'print' ? 'input' : currentMode);
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+
+      document.querySelectorAll('.btn-nav').forEach(btn => btn.classList.remove('active'));
+      if (mode === 'input') document.getElementById('btnModeInput').classList.add('active');
+      if (mode === 'plenum') document.getElementById('btnModePlenum').classList.add('active');
+      if (mode === 'station') document.getElementById('btnModeStation').classList.add('active');
+      if (mode === 'print') document.getElementById('btnModePrint').classList.add('active');
+
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+
+      if (mode === 'print') {
+        document.getElementById('view-printcenter').classList.add('active');
+      } else {
+        const prefix = currentTopic === 'thema1' ? 't1' : (currentTopic === 'thema2' ? 't2' : 't3');
+        const activePanel = document.getElementById(`${prefix}-${mode}`);
+        if (activePanel) activePanel.classList.add('active');
+      }
+    }
+
+    // --- 2. TAFELBILD STEP-BY-STEP (CLICK-TO-REVEAL) ---
+    function revealNextStep(topicPrefix) {
+      const boxes = document.querySelectorAll(`[id^="${topicPrefix}-step"]`);
+      for (let box of boxes) {
+        if (!box.classList.contains('unlocked')) {
+          box.classList.add('unlocked');
+          break;
+        }
+      }
+    }
+
+    function revealAllSteps(topicPrefix) {
+      document.querySelectorAll(`[id^="${topicPrefix}-step"]`).forEach(b => b.classList.add('unlocked'));
+    }
+
+    function resetSteps(topicPrefix) {
+      const boxes = document.querySelectorAll(`[id^="${topicPrefix}-step"]`);
+      boxes.forEach((b, idx) => {
+        if (idx === 0) b.classList.add('unlocked');
+        else b.classList.remove('unlocked');
+      });
+    }
+
+    function unlockSingleBox(boxId) {
+      const el = document.getElementById(boxId);
+      if (el) el.classList.add('unlocked');
+    }
+
+    // --- 3. PLENUM-ÜBUNGEN (SMARTBOARD-INTERAKTION) ---
+    function checkPlenum1() {
+      const h = document.getElementById('p1-h').value.trim();
+      const z = document.getElementById('p1-z').value.trim();
+      const e = document.getElementById('p1-e').value.trim();
+      const fb = document.getElementById('p1-feedback');
+
+      let correct = true;
+      if (e === '2') markInput('p1-e', true); else { markInput('p1-e', false); correct = false; }
+      if (z === '2') markInput('p1-z', true); else { markInput('p1-z', false); correct = false; }
+      if (h === '6') markInput('p1-h', true); else { markInput('p1-h', false); correct = false; }
+
+      showFeedback(fb, correct, 'Hervorragend! 876 − 254 = 622 ist vollkommen richtig.', 'Überprüft noch einmal die Stellenwerte!');
+    }
+
+    function solvePlenum1() {
+      document.getElementById('p1-h').value = '6'; markInput('p1-h', true);
+      document.getElementById('p1-z').value = '2'; markInput('p1-z', true);
+      document.getElementById('p1-e').value = '2'; markInput('p1-e', true);
+    }
+
+    function checkPlenum2() {
+      const uh = document.getElementById('p2-uh').value.trim();
+      const uz = document.getElementById('p2-uz').value.trim();
+      const h = document.getElementById('p2-h').value.trim();
+      const z = document.getElementById('p2-z').value.trim();
+      const e = document.getElementById('p2-e').value.trim();
+      const fb = document.getElementById('p2-feedback');
+
+      let correct = true;
+      if (uz === '1') markInput('p2-uz', true); else { markInput('p2-uz', false); correct = false; }
+      if (uh === '1') markInput('p2-uh', true); else { markInput('p2-uh', false); correct = false; }
+      if (e === '6') markInput('p2-e', true); else { markInput('p2-e', false); correct = false; }
+      if (z === '6') markInput('p2-z', true); else { markInput('p2-z', false); correct = false; }
+      if (h === '2') markInput('p2-h', true); else { markInput('p2-h', false); correct = false; }
+
+      showFeedback(fb, correct, 'Klasse! Beide Überträge und das Ergebnis 266 stimmen exakt.', 'Achtung beim Übertrag über die Null!');
+    }
+
+    function solvePlenum2() {
+      document.getElementById('p2-uh').value = '1'; markInput('p2-uh', true);
+      document.getElementById('p2-uz').value = '1'; markInput('p2-uz', true);
+      document.getElementById('p2-h').value = '2'; markInput('p2-h', true);
+      document.getElementById('p2-z').value = '6'; markInput('p2-z', true);
+      document.getElementById('p2-e').value = '6'; markInput('p2-e', true);
+    }
+
+    function checkPlenum3() {
+      const uh = document.getElementById('p3-uh').value.trim();
+      const h = document.getElementById('p3-h').value.trim();
+      const z = document.getElementById('p3-z').value.trim();
+      const e = document.getElementById('p3-e').value.trim();
+      const fb = document.getElementById('p3-feedback');
+
+      let correct = true;
+      if (uh === '1') markInput('p3-uh', true); else { markInput('p3-uh', false); correct = false; }
+      if (e === '2') markInput('p3-e', true); else { markInput('p3-e', false); correct = false; }
+      if (z === '5') markInput('p3-z', true); else { markInput('p3-z', false); correct = false; }
+      if (h === '2') markInput('p3-h', true); else { markInput('p3-h', false); correct = false; }
+
+      showFeedback(fb, correct, 'Super! Ergebnis 252 mit Übertrag 1 an den Hundertern stimmt.', 'Zähle erst die Subtrahenden zusammen!');
+    }
+
+    function solvePlenum3() {
+      document.getElementById('p3-uh').value = '1'; markInput('p3-uh', true);
+      document.getElementById('p3-h').value = '2'; markInput('p3-h', true);
+      document.getElementById('p3-z').value = '5'; markInput('p3-z', true);
+      document.getElementById('p3-e').value = '2'; markInput('p3-e', true);
+    }
+
+    // --- 4. SCHÜLER-FEEDBACK ---
+    function checkSimple(inputId, expectedValue) {
+      const input = document.getElementById(inputId);
+      const fb = document.getElementById(inputId + '-fb');
+      const val = input.value.trim().toLowerCase();
+      const exp = expectedValue.toLowerCase();
+
+      if (val === exp) {
+        input.classList.remove('wrong');
+        input.classList.add('correct');
+        fb.className = 'feedback-msg show success';
+        fb.innerText = 'Richtig gerechnet! ✔️';
+      } else {
+        input.classList.remove('correct');
+        input.classList.add('wrong');
+        fb.className = 'feedback-msg show error';
+        fb.innerText = 'Noch nicht ganz richtig. Probiere es noch einmal!';
+      }
+    }
+
+    function checkSimpleNormalize(inputId, expectedCompact) {
+      const input = document.getElementById(inputId);
+      const fb = document.getElementById(inputId + '-fb');
+      const val = input.value.replace(/\s+/g, '').toLowerCase();
+
+      if (val === expectedCompact.toLowerCase()) {
+        input.classList.remove('wrong');
+        input.classList.add('correct');
+        fb.className = 'feedback-msg show success';
+        fb.innerText = 'Absolut richtig! ✔️';
+      } else {
+        input.classList.remove('correct');
+        input.classList.add('wrong');
+        fb.className = 'feedback-msg show error';
+        fb.innerText = 'Achte auf das Format (z.B. 350 + 150 = 500)';
+      }
+    }
+
+    function markInput(id, isCorrect) {
+      const el = document.getElementById(id);
+      if (isCorrect) {
+        el.classList.remove('wrong');
+        el.classList.add('correct');
+      } else {
+        el.classList.remove('correct');
+        el.classList.add('wrong');
+      }
+    }
+
+    function showFeedback(fbElement, isSuccess, successText, errorText) {
+      fbElement.classList.add('show');
+      if (isSuccess) {
+        fbElement.className = 'feedback-msg show success';
+        fbElement.innerText = successText;
+      } else {
+        fbElement.className = 'feedback-msg show error';
+        fbElement.innerText = errorText;
+      }
+    }
+
+    // --- 5. ISOLIERTE DIN-A4-DRUCKFUNKTION ---
+    function printSheet(sheetId) {
+      document.querySelectorAll('.print-sheet').forEach(s => s.classList.remove('active-print-target'));
+
+      const targetSheet = document.getElementById(sheetId);
+      if (targetSheet) {
+        targetSheet.classList.add('active-print-target');
+        window.print();
+      }
+    }
+  </script>
+</body>
+</html>
